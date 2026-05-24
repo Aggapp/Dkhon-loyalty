@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Local OS/editor files
+.DS_Store
+.cursor/
+.gemini/
+.mcp.json
+
+# Build and generated output
+/.cache/
+/build/
+/app/build/
+/public/build/
+/public/_dev/
+/app/public/build/
+/.react-router/
+/extensions/*/dist/
+/extensions/*/manifest.json
+
+# Shopify local development state
+.shopify/
+.shopify.lock
+
+# Environment files and credentials
+.env
+.env.*
+!.env.local.example
+!.env.production.example
+*.pem
+*.key
+*.crt
+
+# Local databases
+/prisma/dev.sqlite
+/prisma/dev.sqlite-journal
+/prisma/*.sqlite
+/prisma/*.sqlite-journal
+database.sqlite
+*.sqlite
+*.sqlite-journal
+
+# Internal notes and handoff docs
+*.md
+docs/

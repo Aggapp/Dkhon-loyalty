@@ -1,0 +1,33 @@
+{% comment %}
+  Merchants can add this block from the Shopify Theme Editor:
+  Online Store > Themes > Customize > Cart page or Cart template > Add block/App block
+  > Prism Loyalty Cart Widget. No manual theme code edits are required.
+
+  Merchants should add this block to the cart page on an unpublished theme copy
+  first when testing. The block always renders a mount point, but the widget
+  asks the app proxy whether Shopify sees a logged-in customer before enabling
+  loyalty redemption; guests see a safe login prompt.
+
+  Future cart drawer support should continue to reuse the same server-side app
+  proxy routes and this logged-in customer gate before mounting in drawer
+  containers.
+{% endcomment %}
+
+<script>
+  window.__prismLoyaltyCustomerLoggedIn = {% if customer %}true{% else %}false{% endif %};
+</script>
+
+<div
+  class="prism-loyalty-cart-widget-block"
+  data-prism-loyalty-widget
+  {{ block.shopify_attributes }}
+></div>
+
+{% schema %}
+{
+  "name": "prism-loyalty-cart-widget",
+  "target": "section",
+  "javascript": "prism-loyalty-cart-widget.js",
+  "settings": []
+}
+{% endschema %}

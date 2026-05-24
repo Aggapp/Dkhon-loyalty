@@ -1,0 +1,28 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      # Default keeps local Docker simple. On AWS you can set
+      # APP_ENV_FILE=.env.production to keep production secrets separate.
+      - ${APP_ENV_FILE:-.env}
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Keeps SQLite data persistent if DATABASE_URL=file:/data/prod.sqlite.
+      # For serious production traffic, use RDS/Postgres instead.
+      - prism-loyalty-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  prism-loyalty-data:

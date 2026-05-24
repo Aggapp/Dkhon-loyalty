@@ -1,0 +1,16 @@
+api_version = "2026-01"
+
+[[extensions]]
+type = "ui_extension"
+name = "prism-loyalty-checkout"
+handle = "prism-loyalty-checkout"
+uid = "9247877f-bde5-41a2-9d90-d554e04b9763"
+
+[[extensions.targeting]]
+target = "purchase.checkout.block.render"
+module = "./Extension.jsx"
+
+[extensions.capabilities]
+network_access = true
+# Checkout may call only app-proxy loyalty endpoints. Prism credentials and
+# redemption finalization must remain server-side.

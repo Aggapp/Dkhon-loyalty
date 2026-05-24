@@ -1,0 +1,13 @@
+.cache
+build
+node_modules
+.git
+.shopify
+.env
+.env.*
+!.env.production.example
+prisma/dev.sqlite
+prisma/dev.sqlite-journal
+database.sqlite
+extensions/*/dist
+extensions/*/manifest.json
